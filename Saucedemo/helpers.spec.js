@@ -18,9 +18,15 @@ export async function viewDetails(page, itemname) {
 }
 
 
-export async function addCart(page) {
+export async function addCart(page, items) {
 
-  await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+
+    for (const item of items) {
+   await page.click(`[data-test="${item}"]`);
+  }
+
+
+
 
 
 }
